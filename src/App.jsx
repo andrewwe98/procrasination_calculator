@@ -45,14 +45,19 @@ function App() {
     const hoursPerDayLater = daysIfDelayed ? totalHours / daysIfDelayed : null
     const availableNow = daysRemaining * availableHours
     const availableLater = daysIfDelayed * availableHours
+    const fitsNow = totalHours <= availableNow
+    const fitsLater = totalHours <= availableLater
 
     return {
       availableLater,
       availableNow,
       daysIfDelayed,
       daysRemaining,
+      fitsLater,
+      fitsNow,
       hoursPerDayLater,
       hoursPerDayNow,
+      totalHours,
     }
   }, [dailyHours, deadline, requiredHours])
 
@@ -177,6 +182,21 @@ function App() {
                       )}
                     </div>
                   </div>
+                  {plan.totalHours > 0 && !plan.fitsNow && (
+                    <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4" role="alert">
+                      <p className="font-semibold text-rose-950">This schedule does not fit within the time you set aside.</p>
+                      <p className="mt-1 text-sm leading-6 text-rose-900">Your plan needs {formatHours(plan.totalHours)} but has only {formatHours(plan.availableNow)} available before the deadline. Consider adding daily time, extending the deadline, or reducing the scope.</p>
+                    </div>
+                  )}
+                  {plan.totalHours > 0 && plan.fitsNow && !plan.fitsLater && (
+                    <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4" role="alert">
+                      <p className="font-semibold text-amber-950">Waiting one more day makes this schedule impossible with your current availability.</p>
+                      <p className="mt-1 text-sm leading-6 text-amber-900">Starting today fits within {formatHours(plan.availableNow)} of planned time; waiting leaves only {formatHours(plan.availableLater)}.</p>
+                    </div>
+                  )}
+                  {plan.totalHours > 0 && plan.fitsNow && plan.fitsLater && (
+                    <p className="mt-4 text-sm leading-6 text-slate-600">This schedule fits the time you entered on paper. It is still a planning guide, not a guarantee of completion.</p>
+                  )}
                   <p className="mt-4 text-sm leading-6 text-slate-600">Waiting does not say anything about your outcome. It simply removes one day of the work time you set aside.</p>
                 </>
               )}

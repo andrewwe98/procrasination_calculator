@@ -1,16 +1,45 @@
-# React + Vite
+# Procrastination Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React application for turning a goal, its estimated workload, and a deadline into a simple daily time plan. It also compares starting today with waiting one more day, so the cost of delay is visible in concrete work time.
 
-Currently, two official plugins are available:
+The app is built with Vite, React, and Tailwind CSS. It is published with GitHub Pages.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it calculates
 
-## React Compiler
+Enter a goal, the estimated number of hours required, a deadline, and the amount of time you can work each day. The calculator then shows:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- The number of calendar days remaining, including today.
+- The work required per day when starting today.
+- The total planned work time available before the deadline.
+- The higher daily workload and lower total capacity if you wait one more day.
+- A feasibility warning when the requested work does not fit within the selected daily availability.
 
-## Expanding the ESLint configuration
+This is a planning aid only. A schedule that fits on paper is not a prediction or guarantee that a goal will be completed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+Prerequisites: Node.js 22 or later and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+## Scripts
+
+```bash
+npm run dev      # Start the development server
+npm run lint     # Run ESLint
+npm run build    # Create a production build in dist/
+npm run preview  # Preview the production build
+```
+
+## Deployment
+
+Pushing to `main` triggers the GitHub Actions workflow in `.github/workflows/deploy-pages.yml`. The workflow builds the Vite application and deploys it to GitHub Pages.
+
+Live site: [andrewwe98.github.io/procrasination_calculator](https://andrewwe98.github.io/procrasination_calculator/)
+
+Powered by Codyza.
