@@ -1,29 +1,6 @@
 
 import { useMemo, useState } from 'react'
-
-const formatHours = (value) => {
-  const hours = Math.floor(value)
-  const minutes = Math.round((value - hours) * 60)
-
-  if (hours === 0) return `${minutes} minutes`
-  if (minutes === 0) return `${hours} ${hours === 1 ? 'hour' : 'hours'}`
-  return `${hours}h ${minutes}m`
-}
-
-const toDateInputValue = (date) => {
-  const localDate = new Date(date)
-  localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset())
-  return localDate.toISOString().slice(0, 10)
-}
-
-const getDaysRemaining = (deadline) => {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const dueDate = new Date(`${deadline}T00:00:00`)
-  const millisecondsPerDay = 1000 * 60 * 60 * 24
-
-  return Math.max(0, Math.round((dueDate - today) / millisecondsPerDay) + 1)
-}
+import { formatHours, getDaysRemaining, isValidDeadline, toDateInputValue } from './utils'
 
 function App() {
   const [goal, setGoal] = useState('')
@@ -39,6 +16,7 @@ function App() {
   const plan = useMemo(() => {
     const totalHours = Math.max(0, Number(requiredHours) || 0)
     const availableHours = Math.max(0, Number(dailyHours) || 0)
+    const hasValidDeadline = isValidDeadline(deadline)
     const daysRemaining = getDaysRemaining(deadline)
     const daysIfDelayed = Math.max(0, daysRemaining - 1)
     const hoursPerDayNow = daysRemaining ? totalHours / daysRemaining : 0
@@ -58,6 +36,7 @@ function App() {
       fitsNow,
       hoursPerDayLater,
       hoursPerDayNow,
+      hasValidDeadline,
       totalHours,
     }
   }, [dailyHours, deadline, requiredHours])
@@ -157,7 +136,9 @@ function App() {
 
           {resultVisible && (
             <div className="mt-6 rounded-2xl border border-teal-100 bg-teal-50 p-5" aria-live="polite">
-              {plan.daysRemaining === 0 ? (
+              {!plan.hasValidDeadline ? (
+                <p className="text-lg font-semibold leading-7 text-slate-950">Enter a valid deadline to map the available work time.</p>
+              ) : plan.daysRemaining === 0 ? (
                 <p className="text-lg font-semibold leading-7 text-slate-950">That deadline has already passed. Choose a future deadline to map the available work time.</p>
               ) : (
                 <>

@@ -39,6 +39,7 @@ Open the local URL shown by Vite in your browser.
 ```bash
 npm run dev      # Start the development server
 npm run lint     # Run ESLint
+npm run test     # Run utility tests
 npm run build    # Create a production build in dist/
 npm run preview  # Preview the production build
 ```
