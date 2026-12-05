@@ -51,6 +51,7 @@ function App() {
     return {
       availableLater,
       availableNow,
+      availableHours,
       daysIfDelayed,
       daysRemaining,
       fitsLater,
@@ -169,6 +170,11 @@ function App() {
                       <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Start today</p>
                       <p className="mt-1 text-lg font-semibold text-slate-950">{formatHours(plan.hoursPerDayNow)} each day</p>
                       <p className="mt-1 text-sm text-slate-600">{formatHours(plan.availableNow)} total available</p>
+                      <p className={`mt-3 rounded-lg px-2.5 py-2 text-sm font-semibold ${plan.fitsNow ? 'bg-teal-100 text-teal-900' : 'bg-rose-100 text-rose-900'}`}>
+                        {plan.fitsNow
+                          ? `Fits your ${formatHours(plan.availableHours)} daily availability`
+                          : `Exceeds your ${formatHours(plan.availableHours)} daily availability`}
+                      </p>
                     </div>
                     <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
                       <p className="text-xs font-bold uppercase tracking-[0.12em] text-amber-800">Wait one more day</p>
@@ -184,8 +190,8 @@ function App() {
                   </div>
                   {plan.totalHours > 0 && !plan.fitsNow && (
                     <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4" role="alert">
-                      <p className="font-semibold text-rose-950">This schedule does not fit within the time you set aside.</p>
-                      <p className="mt-1 text-sm leading-6 text-rose-900">Your plan needs {formatHours(plan.totalHours)} but has only {formatHours(plan.availableNow)} available before the deadline. Consider adding daily time, extending the deadline, or reducing the scope.</p>
+                      <p className="font-semibold text-rose-950">Required daily hours exceed your stated available daily work time.</p>
+                      <p className="mt-1 text-sm leading-6 text-rose-900">This plan requires {formatHours(plan.hoursPerDayNow)} each day, but you set aside {formatHours(plan.availableHours)} per day. Consider adding daily time, extending the deadline, or reducing the scope.</p>
                     </div>
                   )}
                   {plan.totalHours > 0 && plan.fitsNow && !plan.fitsLater && (

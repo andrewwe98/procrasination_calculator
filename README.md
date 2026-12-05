@@ -4,6 +4,13 @@ A single-page React application for turning a goal, its estimated workload, and 
 
 The app is built with Vite, React, and Tailwind CSS. It is published with GitHub Pages.
 
+## Tech stack
+
+- **React** for the interactive calculator interface and state management.
+- **Vite** for local development and production builds.
+- **Tailwind CSS** for responsive styling.
+- **GitHub Actions and GitHub Pages** for continuous deployment.
+
 ## What it calculates
 
 Enter a goal, the estimated number of hours required, a deadline, and the amount of time you can work each day. The calculator then shows:
